@@ -1,7 +1,7 @@
-import { getDatabase } from '@netlify/database';
 import { getUser } from '@netlify/identity';
 import { randomUUID } from 'node:crypto';
 import { validateListing, publicListing } from '../../marketplace-core.mjs';
+import { getMarketplaceDatabase } from '../../server/database.mjs';
 
 const json = (body, status = 200) => Response.json(body, { status, headers: { 'cache-control': 'no-store' } });
 const error = (message, status) => json({ error: message }, status);
@@ -16,7 +16,7 @@ export default async function handler(req) {
   if (req.method !== 'GET' && req.headers.get('origin') !== new URL(req.url).origin)
     return error('Origine non autorisée.', 403);
   try {
-    const db = getDatabase();
+    const db = getMarketplaceDatabase();
     if (req.method === 'GET' && path[1] === 'listings' && path.length === 2) {
       const rows = await db.sql`SELECT * FROM marketplace_listings WHERE skipper_review = 'approved' AND boat_review = 'approved' AND (mode = 'co' OR operator_review = 'approved') AND lifecycle IN ('planned', 'underway') ORDER BY updated_at DESC LIMIT 300`;
       return json({ listings: rows.map(publicListing) });
