@@ -1,21 +1,26 @@
-# SEASCANNER V0.2
+# SEASCANNER
 
-Prototype statique de recherche de traversées à la voile, reconstruit à partir de `SEASCANNER-V0.1.html`, puis enrichi avec les fonctions de `SEASCANNER-V0.2.html`.
+Recherche de traversées à la voile et publication d'itinéraires. L'interface conserve le catalogue sourcé du pilote, et ajoute des annonces partagées déposées par des propriétaires.
 
 ## Démarrer
 
-Ouvrir `index.html` dans un navigateur ou lancer un serveur local :
+Node 22 est requis. `npm ci`, puis `npm run build` génère `dist/`. `npm test` lance les tests de recherche, de tarifs et de validation. Le catalogue source se trouve dans `data/catalog.json` ; `node scripts/build-catalog.mjs` régénère `catalog.js` et `catalogue-traversees.csv`.
 
-```sh
-python3 -m http.server 8765
-```
+Le site complet utilise Netlify Functions, Netlify Database et Netlify Identity. Le fichier `netlify.toml` configure le build et `netlify/database/migrations/` contient le schéma. Sur le projet Netlify `seascanner`, il faut activer Identity dans le tableau de bord, conserver la confirmation des adresses courriel, et créer au moins un compte de revue avec le rôle `admin`. Les changements de rôle prennent effet lors de la prochaine connexion ou actualisation du jeton. L'installation de `@netlify/database` et le déploiement provisionnent la base et appliquent la migration automatiquement sur un compte éligible. La base active consomme des crédits Netlify.
 
-Puis ouvrir <http://localhost:8765>. Aucune installation ni dépendance d’exécution n’est nécessaire.
+## Parcours
 
-## Fichiers
+- La recherche accepte départ, destination, région, ports voisins, fenêtre de départ étendue de 3, 7 ou 14 jours, cadre co-navigation/commercial, places, bateau, budget et état « en déplacement ».
+- Le catalogue statique contient huit annonces réelles avec lien direct et date de consultation. Ce sont des informations reprises des sources, pas des skippers ou des bateaux vérifiés par SEASCANNER. Les prix et places peuvent changer. Le site ne copie pas leurs systèmes de réservation.
+- Un propriétaire confirmé soumet un itinéraire et des informations de vérification privées. Une annonce de co-navigation indique les frais partagés ; une offre commerciale indique opérateur, conditions et justificatifs professionnels.
+- Un membre de l'équipe ayant le rôle `admin` décide séparément pour le skipper et le bateau, et aussi pour l'opérateur commercial. Le motif de chaque décision est journalisé. Le propriétaire ne peut pas valider sa propre annonce. L'annonce n'est visible publiquement que lorsque toutes les décisions nécessaires sont approuvées. Une modification réinitialise ces décisions.
+- Après approbation, le propriétaire peut signaler le bateau « en déplacement » et renseigner une position. Cette position est déclarative, horodatée, et ne provient pas de l'AIS. Il peut aussi terminer ou annuler l'annonce.
+- Le coût de traversée additionne le tarif et les frais de traversée chiffrés, avec le nombre de passagers. Les frais sans montant rendent le total incomplet et sont exclus du filtre budget. Les frais externes sont affichés séparément. Aucune caisse de bord forfaitaire n'est inventée.
 
-- `index.html` : structure de la page et illustrations SVG.
-- `styles.css` : mise en page et adaptation aux petits écrans.
-- `app.js` : traductions FR/EN/ES, annonces fictives, recherche, carte, formulaires et espace personnel local.
+Les anciennes annonces, demandes et favoris enregistrés dans le navigateur restent dans le carnet local ; les nouvelles annonces partagées sont accessibles depuis « Mes annonces ». Les demandes ne sont pas envoyées aux propriétaires. Aucune réservation ni paiement intégré n'est disponible.
 
-Le prototype permet de sauvegarder des demandes et des annonces, de gérer des favoris, de modifier et archiver les éléments locaux, et d’exporter le carnet en JSON. Les données V0.1 présentes sur la même origine sont reprises automatiquement si aucun carnet V0.2 n’existe. Toutes les données restent dans le navigateur via `localStorage`. Aucun paiement, réservation ou message réel n’est envoyé. Les traversées de démonstration sont fictives et la carte est schématique.
+## Sécurité et exploitation
+
+Les fonctions contrôlent l'utilisateur et ses droits côté serveur. Les justificatifs restent dans la colonne privée `evidence` et ne sont jamais renvoyés par l'API publique. Les écritures sont limitées à l'origine du site. Les requêtes SQL utilisant les données des visiteurs sont paramétrées. Le rôle `admin` ne doit être attribué qu'aux personnes chargées de vérifier les justificatifs. Aucune vérification automatique d'identité, de qualification ou d'assurance n'est revendiquée.
+
+L'authentification Identity ne fonctionne pas avec `netlify dev` ; tester inscription, connexion et revue sur un déploiement de prévisualisation. Les prévisualisations Netlify peuvent contenir une copie des données de production : ne partagez pas un lien de prévisualisation publiquement tant que ses accès et données n'ont pas été examinés.

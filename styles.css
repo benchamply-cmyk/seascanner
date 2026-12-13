@@ -49,6 +49,22 @@ button {
   color: white;
   font-weight: 650;
 }
+.button-link {
+  display: inline-block;
+  border-radius: 8px;
+  padding: 12px 18px;
+  background: var(--teal);
+  color: white;
+  font-weight: 650;
+  text-decoration: none;
+}
+.catalog-download {
+  display: inline-block;
+  margin-top: 6px;
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 650;
+}
 button:hover {
   filter: brightness(0.93);
 }
@@ -546,6 +562,24 @@ dialog::backdrop {
 dialog {
   overflow-wrap: anywhere;
 }
+.marketplace-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 5%;
+  background: #e8f4ef;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.marketplace-bar div { display: flex; flex-wrap: wrap; gap: 8px; }
+.marketplace-bar button { padding: 9px 13px; font-size: 13px; }
+.badge.verified { background: #d7eee3; color: #15583f; }
+.badge.underway { background: #d7e8f3; color: #174e6b; }
+.check-label { flex-direction: row; align-items: center; gap: 8px; }
+.check-label input { width: auto; }
+#publishError, #authError, #reviewError, #positionError { color: #a63e2d; }
+@media (max-width: 700px) { .marketplace-bar { align-items: flex-start; flex-direction: column; } }
 @media (max-width: 900px) {
   header #navSpace {
     margin-left: auto;

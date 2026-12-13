@@ -441,6 +441,59 @@ const additions = {
 };
 for (const l of ["fr", "en", "es"])
   Object.assign(translations[l], additions[l]);
+const catalogCopy = {
+  fr: {
+    prototype: "ANNONCES SOURCÉES · Vérification des skippers et bateaux réservée aux annonces SEASCANNER approuvées · Disponibilités à confirmer",
+    dateHelp: "Dates = fenêtre de départ · Budget en euros pour tous les passagers, frais de traversée inclus s'ils sont publiés.",
+    footer: "Catalogue sourcé et annonces approuvées · Sources externes à revérifier · Demandes enregistrées localement.",
+    downloadCatalog: "Télécharger le catalogue indépendant (CSV)",
+    source: "Annonce source",
+    checked: "Source consultée le",
+    priceUnknown: "Prix à confirmer",
+    seatsUnknown: "Places à confirmer",
+    durationUnknown: "Durée à confirmer",
+    minimumKnown: "Minimum publié",
+    passageTotal: "Total des frais de traversée connus",
+    fullPassage: "Frais de traversée complets selon la source",
+    partialPassage: "Total incomplet : frais de traversée à confirmer",
+    otherCosts: "Frais hors traversée à prévoir",
+    unknownCosts: "Frais de traversée sans montant publié",
+    budgetRule: "Budget en euros : seules les offres avec frais de traversée complets sont comparées.",
+    operator: "Opérateur ou propriétaire déclaré",
+    conditions: "Conditions publiées",
+    included: "Inclus selon la source",
+    verification: "Vérification SEASCANNER",
+    sourceAction: "Consulter l'annonce d'origine ↗",
+    localRequest: "Préparer une demande locale",
+    availability: "Disponibilité déclarée",
+    places_announced: "Places annoncées",
+    applications_open: "Candidatures ouvertes",
+    contact_owner: "Contacter le propriétaire",
+    contact_operator: "Contacter l'opérateur",
+    sharedCosts: "Dépenses partagées et répartition",
+    proConditions: "Conditions commerciales et frais supplémentaires",
+    operatorName: "Nom de l'opérateur professionnel",
+    coNotice: "Co-navigation déclarée : précisez les dépenses partagées. SEASCANNER ne vérifie pas ce statut dans ce prototype local.",
+    proNotice: "Offre commerciale déclarée : précisez l'opérateur et les frais. SEASCANNER ne vérifie pas ses titres ni son assurance dans ce prototype local.",
+    sourceNotice: "Les informations proviennent de l'annonce liée. Vérifiez la disponibilité, les conditions et le prix avant toute décision.",
+    localNotice: "Annonce créée sur cet appareil, non publiée et non vérifiée.",
+  },
+  en: {
+    prototype: "SOURCED LISTINGS · Skipper and boat verification applies only to approved SEASCANNER listings · Confirm availability",
+    dateHelp: "Dates = departure window · Euro budget for all passengers, including published passage costs.",
+    footer: "Sourced catalog and approved listings · Recheck external sources · Requests remain local.",
+    downloadCatalog: "Download the independent catalog (CSV)",
+    source: "Source listing", checked: "Source checked on", priceUnknown: "Price to confirm", seatsUnknown: "Seats to confirm", durationUnknown: "Duration to confirm", minimumKnown: "Published minimum", passageTotal: "Known passage costs", fullPassage: "Complete passage costs according to source", partialPassage: "Incomplete total: passage costs to confirm", otherCosts: "Costs outside the passage", unknownCosts: "Passage costs without a published amount", budgetRule: "Euro budget: only offers with complete passage costs are compared.", operator: "Declared operator or owner", conditions: "Published conditions", included: "Included according to source", verification: "SEASCANNER verification", sourceAction: "Open original listing ↗", localRequest: "Prepare a local request", availability: "Declared availability", places_announced: "Seats announced", applications_open: "Applications open", contact_owner: "Contact owner", contact_operator: "Contact operator", sharedCosts: "Shared costs and split", proConditions: "Commercial terms and extra costs", operatorName: "Professional operator name", coNotice: "Declared cost sharing: describe the shared expenses. SEASCANNER does not verify this status in the local prototype.", proNotice: "Declared commercial offer: describe the operator and costs. SEASCANNER does not verify credentials or insurance in the local prototype.", sourceNotice: "Information comes from the linked listing. Confirm availability, terms and price before deciding.", localNotice: "Listing created on this device, not published or verified.",
+  },
+  es: {
+    prototype: "ANUNCIOS CON FUENTES · La verificación se aplica solo a anuncios SEASCANNER aprobados · Confirme disponibilidad",
+    dateHelp: "Fechas = ventana de salida · Presupuesto en euros para todos, incluidos gastos de travesía publicados.",
+    footer: "Catálogo con fuentes y anuncios aprobados · Compruebe las fuentes externas · Solicitudes locales.",
+    downloadCatalog: "Descargar catálogo independiente (CSV)",
+    source: "Anuncio original", checked: "Fuente consultada el", priceUnknown: "Precio por confirmar", seatsUnknown: "Plazas por confirmar", durationUnknown: "Duración por confirmar", minimumKnown: "Mínimo publicado", passageTotal: "Costes conocidos de la travesía", fullPassage: "Coste completo según la fuente", partialPassage: "Total incompleto: faltan costes", otherCosts: "Gastos fuera de la travesía", unknownCosts: "Gastos sin importe publicado", budgetRule: "Presupuesto en euros: solo se comparan ofertas con gastos completos.", operator: "Operador o propietario declarado", conditions: "Condiciones publicadas", included: "Incluido según la fuente", verification: "Verificación SEASCANNER", sourceAction: "Ver anuncio original ↗", localRequest: "Preparar solicitud local", availability: "Disponibilidad declarada", places_announced: "Plazas anunciadas", applications_open: "Solicitudes abiertas", contact_owner: "Contactar al propietario", contact_operator: "Contactar al operador", sharedCosts: "Gastos compartidos y reparto", proConditions: "Condiciones comerciales y gastos adicionales", operatorName: "Nombre del operador profesional", coNotice: "Navegación compartida declarada: detalle los gastos. SEASCANNER no verifica este estado en el prototipo local.", proNotice: "Oferta comercial declarada: detalle operador y gastos. SEASCANNER no verifica títulos ni seguros en el prototipo local.", sourceNotice: "Los datos proceden del anuncio enlazado. Confirme disponibilidad, condiciones y precio.", localNotice: "Anuncio creado en este dispositivo, no publicado ni verificado.",
+  },
+};
+for (const l of ["fr", "en", "es"]) Object.assign(translations[l], catalogCopy[l]);
 let lang = "fr";
 const t = (k) => translations[lang][k] || k;
 const esc = (s) =>
@@ -464,120 +517,26 @@ const ports = {
   Palma: [350, 151],
   Athènes: [459, 151],
   Ajaccio: [389, 139],
+  "St. John's": [103, 239],
+  "Rodney Bay": [99, 254],
+  "San Miguel (Tenerife)": [270, 198],
+  Martinique: [99, 258],
+  "Linton Bay Marina": [85, 298],
+  Cadix: [316, 163],
+  "Colón (Panama)": [85, 300],
+  "La Grande-Motte": [360, 134],
+  "English Harbour": [103, 239],
+  Brest: [302, 104],
 };
-const base = [
-  [
-    "s1",
-    "La Rochelle",
-    "Lisbonne",
-    "2027-05-12",
-    8,
-    "mono",
-    "co",
-    420,
-    4,
-    "Alizé • Oceanis 45",
-  ],
-  [
-    "s2",
-    "Las Palmas",
-    "Le Marin",
-    "2027-11-20",
-    21,
-    "cat",
-    "pro",
-    2800,
-    6,
-    "Blue Nomad • Lagoon 46",
-  ],
-  [
-    "s3",
-    "Mindelo",
-    "Pointe-à-Pitre",
-    "2027-01-16",
-    17,
-    "mono",
-    "co",
-    850,
-    3,
-    "Sillage • Sun Odyssey 49",
-  ],
-  [
-    "s4",
-    "Lisbonne",
-    "Las Palmas",
-    "2027-06-05",
-    7,
-    "cat",
-    "co",
-    510,
-    4,
-    "Nacre • Bali 4.2",
-  ],
-  [
-    "s5",
-    "Horta",
-    "Lorient",
-    "2027-07-10",
-    12,
-    "mono",
-    "pro",
-    1650,
-    5,
-    "Boréal • Ovni 435",
-  ],
-  [
-    "s6",
-    "Marseille",
-    "Athènes",
-    "2027-06-18",
-    16,
-    "cat",
-    "pro",
-    2200,
-    6,
-    "Équinoxe • Lagoon 50",
-  ],
-  [
-    "s7",
-    "Palma",
-    "Ajaccio",
-    "2027-05-24",
-    3,
-    "mono",
-    "co",
-    180,
-    2,
-    "Mistral • First 40",
-  ],
-  [
-    "s8",
-    "Le Marin",
-    "Horta",
-    "2027-04-08",
-    24,
-    "mono",
-    "pro",
-    3100,
-    4,
-    "Latitude • Garcia 45",
-  ],
-].map((a) =>
-  Object.fromEntries(
-    [
-      "id",
-      "from",
-      "to",
-      "date",
-      "duration",
-      "type",
-      "mode",
-      "price",
-      "seats",
-      "boat",
-    ].map((k, i) => [k, a[i]]),
-  ),
-);
+const base = globalThis.SEASCANNER_CATALOG.map((r) => ({
+  ...r,
+  date: r.departureFrom,
+  duration: r.durationDays,
+  type: r.boatType,
+  price: r.fare?.amount ?? null,
+  currency: r.fare?.currency ?? null,
+  seats: r.availableSeats,
+}));
 let local = [],
   requests = [],
   persistent = true;
@@ -600,8 +559,7 @@ try {
       /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
       ["mono", "cat"].includes(x.type) &&
       ["co", "pro"].includes(x.mode) &&
-      Number.isFinite(x.price) &&
-      x.price >= 0 &&
+      (x.price === null || (Number.isFinite(x.price) && x.price >= 0)) &&
       x.seats > 0 &&
       x.duration > 0,
   );
@@ -657,8 +615,8 @@ function setup() {
     .querySelectorAll("[data-t]")
     .forEach((el) => (el.innerHTML = t(el.dataset.t)));
   const prev = Object.fromEntries(
-    ["from", "to", "start", "end", "passengers", "type", "budget", "mode"].map(
-      (k) => [k, val(k)],
+    ["from", "to", "start", "end", "passengers", "type", "budget", "mode", "flexDays", "nearby", "underway"].map(
+      (k) => [k, ["nearby", "underway"].includes(k) ? document.getElementById(k)?.checked : val(k)],
     ),
   );
   $("#filters").innerHTML =
@@ -666,6 +624,9 @@ function setup() {
     field("to", "to", "text", 'list="ports" placeholder="Le Marin"') +
     field("start", "start", "date") +
     field("end", "end", "date") +
+    `<label>Dates flexibles<select id="flexDays"><option value="0">Dates exactes</option><option value="3">± 3 jours</option><option value="7">± 7 jours</option><option value="14">± 14 jours</option></select></label>` +
+    `<label class="check-label"><input id="nearby" type="checkbox"> Ports voisins ou même région</label>` +
+    `<label class="check-label"><input id="underway" type="checkbox"> Bateaux déjà en déplacement</label>` +
     field(
       "passengers",
       "passengers",
@@ -690,7 +651,10 @@ function setup() {
     ])}</select></label><datalist id="ports">${Object.keys(ports)
       .map((p) => `<option value="${p}">`)
       .join("")}</datalist>`;
-  for (const k in prev) if (prev[k]) document.getElementById(k).value = prev[k];
+  for (const k in prev) if (prev[k]) {
+    if (["nearby", "underway"].includes(k)) document.getElementById(k).checked = prev[k];
+    else document.getElementById(k).value = prev[k];
+  }
   render();
 }
 const normalize = (s) =>
@@ -699,12 +663,19 @@ const normalize = (s) =>
     .replace(/[\u0300-\u036f]/g, "")
     .toLowerCase()
     .trim();
-const money = (n) =>
-  new Intl.NumberFormat(lang, {
+const money = (n, currency = "EUR") =>
+  n === null || n === undefined ? t("priceUnknown") : new Intl.NumberFormat(lang, {
     style: "currency",
-    currency: "EUR",
+    currency,
     maximumFractionDigits: 0,
   }).format(n);
+const costInput = (r) => ({
+  fare: r.fare === undefined ? (r.price === null ? null : { amount: r.price, currency: r.currency || "EUR" }) : r.fare,
+  costs: r.costs || (r.local ? [{ label: t("unknownCosts"), scope: "passage", amount: null }] : []),
+});
+const quoteFor = (r, passengers) => SeascannerPricing.quote(costInput(r), passengers);
+const seatsLabel = (r) => r.seats === null ? t("seatsUnknown") : countText(r.seats, "seatSingular", "seats");
+const durationLabel = (r) => r.duration === null ? t("durationUnknown") : `${r.duration} ${t("days")}`;
 const countText = (n, singular, plural) =>
   `${n} ${t(n === 1 ? singular : plural).toLowerCase()}`;
 const date = (s) =>
@@ -715,40 +686,42 @@ const date = (s) =>
     timeZone: "UTC",
   }).format(new Date(s + "T12:00:00Z"));
 function render() {
-  if (val("start") && val("end") && val("start") > val("end")) {
+  if (!document.getElementById("underway")?.checked && val("start") && val("end") && val("start") > val("end")) {
     $("#searchError").textContent = t("dateError");
     return;
   }
   $("#searchError").textContent = "";
   let n = Number(val("passengers")) || 1;
-  matches = [...base, ...local.filter((r) => !r.archived)].filter(
-    (r) =>
-      normalize(r.from).includes(normalize(val("from"))) &&
-      normalize(r.to).includes(normalize(val("to"))) &&
-      (!val("start") || r.date >= val("start")) &&
-      (!val("end") || r.date <= val("end")) &&
-      r.seats >= n &&
+  matches = [...base, ...local.filter((r) => !r.archived)].filter((r) => {
+    return SeascannerSearch.portMatches(r.from, val("from"), document.getElementById("nearby")?.checked) &&
+      SeascannerSearch.portMatches(r.to, val("to"), document.getElementById("nearby")?.checked) &&
+      (document.getElementById("underway")?.checked || SeascannerSearch.datesMatch(r, val("start"), val("end"), Number(val("flexDays")))) &&
+      (!document.getElementById("underway")?.checked || r.lifecycle === "underway") &&
+      (r.seats === null || r.seats >= n) &&
       (!val("type") || r.type === val("type")) &&
       (!val("mode") || r.mode === val("mode")) &&
-      (!val("budget") || r.price * n <= Number(val("budget"))),
-  );
+      (!val("budget") || SeascannerPricing.fitsEuroBudget(costInput(r), n, Number(val("budget"))));
+  });
   matches.sort((a, b) =>
     val("sort") === "price"
-      ? a.price - b.price
+      ? (quoteFor(a, n).currency === "EUR" && quoteFor(a, n).complete ? quoteFor(a, n).knownTotal : Infinity) -
+        (quoteFor(b, n).currency === "EUR" && quoteFor(b, n).complete ? quoteFor(b, n).knownTotal : Infinity)
       : val("sort") === "duration"
-        ? a.duration - b.duration
+        ? (a.duration ?? Infinity) - (b.duration ?? Infinity)
         : a.date.localeCompare(b.date),
   );
   $("#resultTitle").textContent =
     `${matches.length} ${t(matches.length === 1 ? "resultSingular" : "results")}`;
   $("#cards").innerHTML = matches.length
-    ? matches
-        .map(
-          (r) =>
-            `<article class="card"><div class="card-art"><svg viewBox="0 0 150 140" aria-hidden="true"><circle cx="112" cy="33" r="16" fill="#f8ecd0"/><path d="M70 20V100H30Z" fill="#fffdf3"/><path d="M77 40V100H116Z" fill="#e6d6b9"/><path d="M25 106H125L105 120H40Z" fill="#164953"/><path d="M0 132Q40 120 80 132T160 132" fill="none" stroke="#74a8a5"/></svg></div><div class="card-body"><span class="badge ${r.mode === "pro" ? "pro" : ""}">${t(r.mode)}</span> <span class="muted">${r.local ? t("local") : t("demo")}</span><h3>${esc(r.from)} → ${esc(r.to)}</h3><div class="muted">${date(r.date)} · ${r.duration} ${t("days")} · ${countText(r.seats, "seatSingular", "seats")}<br>${t(r.type)} · ${esc(r.boat)}</div><div class="card-foot"><div><strong>${money(r.price)}</strong> <small>${t("person")}</small><br><small>${money(r.price * n)} ${t("total")} · ${countText(n, "passengerSingular", "passengers")}</small></div><button data-detail="${esc(r.id)}">${t("details")} ↗</button></div></div></article>`,
-        )
-        .join("")
+    ? matches.map((r) => {
+        const q = quoteFor(r, n);
+        const total = q.knownTotal === null ? t("priceUnknown") : `${q.complete ? t("passageTotal") : t("minimumKnown")} : ${money(q.knownTotal, q.currency)}`;
+        return `<article class="card"><div class="card-art"><svg viewBox="0 0 150 140" aria-hidden="true"><circle cx="112" cy="33" r="16" fill="#f8ecd0"/><path d="M70 20V100H30Z" fill="#fffdf3"/><path d="M77 40V100H116Z" fill="#e6d6b9"/><path d="M25 106H125L105 120H40Z" fill="#164953"/><path d="M0 132Q40 120 80 132T160 132" fill="none" stroke="#74a8a5"/></svg></div><div class="card-body"><span class="badge ${r.mode === "pro" ? "pro" : ""}">${t(r.mode)}</span> <span class="muted">${r.local ? t("local") : esc(r.source)}</span>${r.verifiedBy ? `<span class="badge verified">${r.mode === 'pro' ? 'Skipper, bateau et opérateur vérifiés' : 'Skipper et bateau vérifiés'}</span>` : ''}${r.lifecycle === 'underway' ? '<span class="badge underway">En déplacement · position déclarée</span>' : ''}<h3>${esc(r.from)} → ${esc(r.to)}</h3><div class="muted">${esc(r.dateLabel || date(r.date))} · ${durationLabel(r)} · ${seatsLabel(r)}<br>${t(r.type)} · ${esc(r.boat)}</div><div class="card-foot"><div><strong>${money(r.price, r.currency || "EUR")}</strong> <small>${r.price === null ? "" : t("person")}</small><br><small>${total} · ${countText(n, "passengerSingular", "passengers")}</small>${!q.complete ? `<br><small>${t("partialPassage")}</small>` : ""}</div><button data-detail="${esc(r.id)}">${t("details")} ↗</button></div></div></article>`;
+      }).join("")
     : `<div class="empty">${t("empty")}<p><button id="emptyRequest">${t("request")}</button></p></div>`;
+  if (val("budget")) $("#searchError").textContent = t("budgetRule");
+  if (document.getElementById("underway")?.checked)
+    $("#searchError").textContent += " Dates de départ ignorées pour les bateaux en déplacement ; position déclarée par le propriétaire.";
   document
     .querySelectorAll("[data-detail]")
     .forEach((b) => (b.onclick = () => details(b.dataset.detail)));
@@ -788,20 +761,26 @@ function show(title, html) {
 function details(id) {
   const r = [...base, ...local].find((r) => r.id === id && !r.archived);
   if (!r) return;
-  let n = Math.max(1, Math.min(r.seats, Number(val("passengers")) || 1));
+  let n = Math.max(1, Math.min(r.seats || 12, Number(val("passengers")) || 1));
+  const costList = (items) => items.length
+    ? `<ul>${items.map((cost) => `<li>${esc(cost.label)}${cost.amount === null ? ` — ${t("priceUnknown")}` : ` — ${money(cost.amount, cost.currency || r.currency || "EUR")}`}</li>`).join("")}</ul>`
+    : `<p class="muted">—</p>`;
   show(
     `${r.from} → ${r.to}`,
-    `<span class="badge ${r.mode === "pro" ? "pro" : ""}">${t(r.mode)}</span><p>${esc(r.boat)} · ${t(r.type)}<br>${date(r.date)} · ${r.duration} ${t("days")} · ${countText(r.seats, "seatSingular", "seats")}</p><p class="notice">${t(r.mode === "co" ? "coText" : "proText")}</p><div class="detail-grid"><article><h3>${t("itinerary")}</h3><p>${esc(r.from)} → ${esc(r.to)}</p><p>${t("itineraryText")}</p></article><article><h3>${t("equipment")}</h3><p>${t("equipmentText")}</p></article></div><h3>${t("estimate")}</h3><label>${t("passengers")}<input id="detailPassengers" type="number" min="1" max="${r.seats}" value="${n}" style="max-width:120px"></label><div id="estimate" style="margin:18px 0" aria-live="polite"></div><p class="muted">${t("estimateHelp")}</p><h3>${t("crew")}</h3><p>${t("experience")}</p>${r.notes ? `<p style="white-space:pre-wrap">${esc(r.notes)}</p>` : ""}<p>${t("weather")}</p>${!ports[r.from] || !ports[r.to] ? `<p class="notice">${t("noMap")}</p>` : ""}<p class="notice">${t("notice")}</p><div class="actions"><button id="askThis">${t("requestFor")}</button><button class="ghost" id="detailFavorite" aria-pressed="${favorites.includes(r.id)}">${t(favorites.includes(r.id) ? "removeFavorite" : "addFavorite")}</button></div>`,
+    `<span class="badge ${r.mode === "pro" ? "pro" : ""}">${t(r.mode)}</span><p>${esc(r.boat)} · ${t(r.type)}<br>${esc(r.dateLabel || date(r.date))} · ${durationLabel(r)} · ${seatsLabel(r)}</p><p class="notice">${r.verifiedBy ? r.mode === 'pro' ? 'Skipper, bateau et opérateur vérifiés par SEASCANNER. Informations de navigation déclarées par le propriétaire.' : 'Skipper et bateau vérifiés par SEASCANNER. Informations de navigation déclarées par le propriétaire.' : r.local ? t("localNotice") : t("sourceNotice")}</p>${r.lifecycle === 'underway' ? `<p class="notice">En déplacement · position déclarée le ${esc(r.positionAt || '')} : ${esc(r.position?.latitude)}, ${esc(r.position?.longitude)}. ${esc(r.position?.note || '')}</p>` : ''}<div class="detail-grid"><article><h3>${t("operator")}</h3><p>${esc(r.operator || (r.mode === "pro" ? t("priceUnknown") : t("owner")))}</p><p>${esc(r.verification || t("localNotice"))}</p></article><article><h3>${t("availability")}</h3><p>${esc(r.status ? t(r.status) : t("local"))} · ${seatsLabel(r)}</p><p>${r.verifiedBy ? "Annonce du propriétaire validée par SEASCANNER" : r.source ? `${esc(r.source)} · ${t("checked")} ${esc(r.checkedAt || '')}` : t("localNotice")}</p></article></div><h3>${t("estimate")}</h3><label>${t("passengers")}<input id="detailPassengers" type="number" min="1" ${r.seats !== null ? `max="${r.seats}"` : 'max="12"'} value="${n}" style="max-width:120px"></label><div id="estimate" style="margin:18px 0" aria-live="polite"></div><h3>${t("unknownCosts")}</h3><div id="passageCosts"></div><h3>${t("otherCosts")}</h3><div id="externalCosts"></div><h3>${t("conditions")}</h3><p>${esc(r.conditions || (r.mode === "co" ? t("coNotice") : t("proNotice")))}</p><h3>${t("included")}</h3><p>${esc(r.included || t("priceUnknown"))}</p>${r.fareNote ? `<p class="notice">${esc(r.fareNote)}</p>` : ""}${r.notes ? `<p style="white-space:pre-wrap">${esc(r.notes)}</p>` : ""}<p>${t("weather")}</p>${!ports[r.from] || !ports[r.to] ? `<p class="notice">${t("noMap")}</p>` : ""}<div class="actions">${r.sourceUrl ? `<a class="button-link" href="${esc(r.sourceUrl)}" target="_blank" rel="noopener noreferrer">${t("sourceAction")}</a>` : ""}<button id="askThis">${t("localRequest")}</button><button class="ghost" id="detailFavorite" aria-pressed="${favorites.includes(r.id)}">${t(favorites.includes(r.id) ? "removeFavorite" : "addFavorite")}</button></div>`,
   );
   const estimate = () => {
     const count = Number(val("detailPassengers"));
-    if (!Number.isInteger(count) || count < 1 || count > r.seats) {
+    if (!Number.isInteger(count) || count < 1 || count > (r.seats || 12)) {
       $("#estimate").textContent = t("capacityError");
       return;
     }
     n = count;
-    $("#estimate").innerHTML =
-      `<div class="price-lines"><span>${t("fare")} · ${count} × ${money(r.price)}</span><span>${money(count * r.price)}</span><span>${t("kitty")} · ${r.duration} × ${count} × 25 €</span><span>${money(count * r.duration * 25)}</span><strong>${t("estimatedTotal")}</strong><strong>${money(count * (r.price + r.duration * 25))}</strong></div>`;
+    const q = quoteFor(r, count);
+    const fare = r.fare === undefined ? (r.price === null ? null : { amount: r.price, currency: r.currency || "EUR" }) : r.fare;
+    $("#estimate").innerHTML = `<div class="price-lines"><span>${t("fare")} · ${count} ${t("passengers")}</span><span>${fare ? money(count * fare.amount, fare.currency) : t("priceUnknown")}</span>${q.knownCosts.map((cost) => `<span>${esc(cost.label)}</span><span>${money(cost.amount * (cost.unit === "booking" ? 1 : count), cost.currency || q.currency)}</span>`).join("")}<strong>${q.complete ? t("passageTotal") : t("minimumKnown")}</strong><strong>${q.knownTotal === null ? t("priceUnknown") : money(q.knownTotal, q.currency)}</strong></div><p class="muted">${t(q.complete ? "fullPassage" : "partialPassage")}</p>`;
+    $("#passageCosts").innerHTML = costList(q.unknownCosts);
+    $("#externalCosts").innerHTML = costList(q.externalCosts);
   };
   $("#detailPassengers").oninput = estimate;
   estimate();
@@ -833,7 +812,7 @@ function openForm(kind, r = {}) {
     )}</select></label><label>${t("mode")}<select id="fMode">${options([
       ["co", "co"],
       ["pro", "pro"],
-    ])}</select></label>${pub ? field("fDuration", "duration", "number", 'required min="1" max="180" value="7"') : field("fName", "name", "text", 'required maxlength="60"')}<label class="wide">${t("notes")}<textarea id="fNotes" maxlength="1500"></textarea></label></div><p class="notice">${t("notice")}</p><p id="formError" role="alert" style="color:#a63e2d"></p><button>${t(editing ? "saveEdit" : pub ? "savePublish" : "saveRequest")}</button></form>`,
+    ])}</select></label>${pub ? field("fDuration", "duration", "number", 'required min="1" max="180" value="7"') : field("fName", "name", "text", 'required maxlength="60"')}${pub ? `<div class="wide" id="coFields"><p class="notice">${t("coNotice")}</p><label>${t("sharedCosts")}<textarea id="fSharedCosts" maxlength="500" required></textarea></label></div><div class="wide hidden" id="proFields"><p class="notice">${t("proNotice")}</p>${field("fOperator", "operatorName", "text", 'maxlength="100"')}<label>${t("proConditions")}<textarea id="fProConditions" maxlength="500"></textarea></label></div>` : ""}<label class="wide">${t("notes")}<textarea id="fNotes" maxlength="1500"></textarea></label></div><p class="notice">${t("localNotice")}</p><p id="formError" role="alert" style="color:#a63e2d"></p><button>${t(editing ? "saveEdit" : pub ? "savePublish" : "saveRequest")}</button></form>`,
   );
   $("#fFrom").value = r.from || val("from");
   $("#fTo").value = r.to || val("to");
@@ -848,13 +827,29 @@ function openForm(kind, r = {}) {
   $("#fSeats").value =
     r.requestedSeats || (editing ? r.seats : val("passengers")) || 1;
   $("#fPrice").value = editing
-    ? r.price
-    : r.price !== undefined
+    ? (r.price ?? "")
+    : r.price !== undefined && r.price !== null && (!r.id || (quoteFor(r, Number(val("fSeats"))).complete && quoteFor(r, Number(val("fSeats"))).currency === "EUR"))
       ? r.price * Number(val("fSeats"))
       : val("budget");
   $("#fNotes").value = r.notes && editing ? r.notes : "";
   if (r.type) $("#fType").value = r.type;
   if (r.mode) $("#fMode").value = r.mode;
+  if (pub) {
+    $("#fSharedCosts").value = r.sharedCosts || "";
+    $("#fOperator").value = r.operator || "";
+    $("#fProConditions").value = r.conditions || "";
+    const updateMode = () => {
+      const co = val("fMode") === "co";
+      $("#coFields").classList.toggle("hidden", !co);
+      $("#proFields").classList.toggle("hidden", co);
+      $("#fSharedCosts").required = co;
+      $("#fOperator").required = !co;
+      $("#fProConditions").required = !co;
+      $("#fPrice").required = !co;
+    };
+    $("#fMode").onchange = updateMode;
+    updateMode();
+  }
   $("#journey").onsubmit = (e) => {
     e.preventDefault();
     if (
@@ -868,7 +863,7 @@ function openForm(kind, r = {}) {
       );
       return;
     }
-    if (!pub && r.id && !editing && Number(val("fSeats")) > r.seats) {
+    if (!pub && r.id && !editing && r.seats !== null && Number(val("fSeats")) > r.seats) {
       $("#formError").textContent = t("capacityError");
       return;
     }
@@ -878,7 +873,7 @@ function openForm(kind, r = {}) {
       to: val("fTo").trim(),
       date: val("fDate"),
       seats: Number(val("fSeats")),
-      price: Number(val("fPrice")),
+      price: val("fPrice") === "" ? null : Number(val("fPrice")),
       type: val("fType"),
       mode: val("fMode"),
       notes: val("fNotes"),
@@ -889,6 +884,13 @@ function openForm(kind, r = {}) {
     if (pub) {
       item.boat = val("fBoat").trim();
       item.duration = Number(val("fDuration"));
+      item.currency = "EUR";
+      item.fare = item.price === null ? null : { amount: item.price, currency: "EUR" };
+      item.operator = item.mode === "pro" ? val("fOperator").trim() : t("owner");
+      item.sharedCosts = item.mode === "co" ? val("fSharedCosts").trim() : "";
+      item.conditions = item.mode === "co" ? item.sharedCosts : val("fProConditions").trim();
+      item.costs = [{ label: item.mode === "co" ? item.sharedCosts : item.conditions, scope: "passage", amount: null }];
+      item.verification = t("localNotice");
       if (editing)
         local = local.map((x) => (x.id === r.id ? { ...x, ...item } : x));
       else local.push(item);
@@ -1034,7 +1036,7 @@ function openSpace(tabName = spaceTab) {
       )
       .join(
         "",
-      )}</div>${tabName !== "favorites" ? `<label style="flex-direction:row;align-items:center"><input id="archives" type="checkbox" style="width:auto" ${includeArchived ? "checked" : ""}>${t("showArchives")}</label>` : ""}<div id="savedItems">${items.length ? items.map((r) => `<article class="saved-item"><span class="badge">${t(r.archived ? "archived" : "active")}</span><h3>${esc(r.from)} → ${esc(r.to)}</h3><div class="muted">${date(r.date)}${r.end ? " → " + date(r.end) : ""} · ${countText(r.seats, tabName === "requests" ? "passengerSingular" : "seatSingular", tabName === "requests" ? "passengers" : "seats")} · ${t(r.type)} · ${t(r.mode)}</div><p>${tabName === "requests" ? t("budgetLabel") + ": " : ""}${money(r.price)} ${tabName !== "requests" ? t("person") : ""}${r.boat ? " · " + esc(r.boat) : ""}</p>${r.name ? `<p>${esc(r.name)}</p>` : ""}${r.notes ? `<p>${esc(r.notes)}</p>` : ""}<div class="actions">${tabName === "favorites" ? `<button data-view="${esc(r.id)}">${t("details")}</button><button class="ghost" data-remove-fav="${esc(r.id)}">${t("removeFavorite")}</button>` : `${!r.archived ? `<button data-edit="${esc(r.id)}">${t("edit")}</button>` : ""}<button class="ghost" data-archive="${esc(r.id)}">${t(r.archived ? "restore" : "archive")}</button>${tabName === "offers" && !r.archived ? `<button class="ghost" data-view="${esc(r.id)}">${t("details")}</button>` : ""}${tabName === "requests" && r.passage ? (all.some((x) => x.id === r.passage && !x.archived) ? `<button class="ghost" data-view="${esc(r.passage)}">${t("viewLinked")}</button>` : `<span class="muted">${t("linkMissing")}</span>`) : ""}`}</div></article>`).join("") : `<p class="empty">${t("noneSaved")}</p>`}</div><div class="actions"><button id="spaceCreate">${t(tabName === "offers" ? "publish" : "request")}</button><button class="ghost" id="exportNotebook">${t("export")}</button></div><p class="muted">${t("exportHelp")}</p><p class="storage-status">${t(persistent ? "storageOk" : "storageFail")}</p>`,
+      )}</div>${tabName !== "favorites" ? `<label style="flex-direction:row;align-items:center"><input id="archives" type="checkbox" style="width:auto" ${includeArchived ? "checked" : ""}>${t("showArchives")}</label>` : ""}<div id="savedItems">${items.length ? items.map((r) => `<article class="saved-item"><span class="badge">${t(r.archived ? "archived" : "active")}</span><h3>${esc(r.from)} → ${esc(r.to)}</h3><div class="muted">${date(r.date)}${r.end ? " → " + date(r.end) : ""} · ${(tabName === "requests" ? countText(r.seats, "passengerSingular", "passengers") : seatsLabel(r))} · ${t(r.type)} · ${t(r.mode)}</div><p>${tabName === "requests" ? t("budgetLabel") + ": " : ""}${money(r.price, r.currency || "EUR")} ${tabName !== "requests" && r.price !== null ? t("person") : ""}${r.boat ? " · " + esc(r.boat) : ""}</p>${r.name ? `<p>${esc(r.name)}</p>` : ""}${r.notes ? `<p>${esc(r.notes)}</p>` : ""}<div class="actions">${tabName === "favorites" ? `<button data-view="${esc(r.id)}">${t("details")}</button><button class="ghost" data-remove-fav="${esc(r.id)}">${t("removeFavorite")}</button>` : `${!r.archived ? `<button data-edit="${esc(r.id)}">${t("edit")}</button>` : ""}<button class="ghost" data-archive="${esc(r.id)}">${t(r.archived ? "restore" : "archive")}</button>${tabName === "offers" && !r.archived ? `<button class="ghost" data-view="${esc(r.id)}">${t("details")}</button>` : ""}${tabName === "requests" && r.passage ? (all.some((x) => x.id === r.passage && !x.archived) ? `<button class="ghost" data-view="${esc(r.passage)}">${t("viewLinked")}</button>` : `<span class="muted">${t("linkMissing")}</span>`) : ""}`}</div></article>`).join("") : `<p class="empty">${t("noneSaved")}</p>`}</div><div class="actions"><button id="spaceCreate">${t(tabName === "offers" ? "publish" : "request")}</button><button class="ghost" id="exportNotebook">${t("export")}</button></div><p class="muted">${t("exportHelp")}</p><p class="storage-status">${t(persistent ? "storageOk" : "storageFail")}</p>`,
   );
   document
     .querySelectorAll("[data-tab]")
@@ -1088,7 +1090,9 @@ function openSpace(tabName = spaceTab) {
       }),
   );
   $("#spaceCreate").onclick = () =>
-    openForm(tabName === "offers" ? "publish" : "request");
+    tabName === "offers" && window.SEASCANNER_REMOTE_PUBLISH
+      ? window.SEASCANNER_REMOTE_PUBLISH()
+      : openForm(tabName === "offers" ? "publish" : "request");
   $("#exportNotebook").onclick = () => {
     const blob = new Blob(
       [
@@ -1115,4 +1119,5 @@ function openSpace(tabName = spaceTab) {
   };
 }
 $("#navSpace").onclick = () => openSpace();
+window.SEASCANNER_APP = { base, render, show, esc, money, date, details, t };
 setup();
