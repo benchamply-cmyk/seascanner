@@ -6,18 +6,22 @@
     <meta name="theme-color" content="#102f3a" />
     <meta
       name="description"
-      content="Explorez des traversées à la voile avec SEASCANNER, prototype local de démonstration."
+      content="Recherchez des traversées à la voile et publiez votre itinéraire avec vérification."
     />
-    <title>SEASCANNER — V0.2</title>
+    <title>SEASCANNER — traversées à la voile</title>
     <link rel="stylesheet" href="styles.css" />
+    <script src="pricing.js" defer></script>
+    <script src="search.js" defer></script>
+    <script src="catalog.js" defer></script>
     <script src="app.js" defer></script>
+    <script src="marketplace-client.js" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Aller au contenu</a>
     <header>
       <div>
         <strong>SEA<span style="color: var(--teal)">SCANNER</span></strong
-        ><br /><small>V0.2 · CONCEPT</small>
+        ><br /><small>TRAVERSÉES À LA VOILE</small>
       </div>
       <nav aria-label="Navigation principale">
         <button class="ghost" id="navExplore" data-t="explore"></button
@@ -32,6 +36,7 @@
       </select>
     </header>
     <div class="ribbon" data-t="prototype"></div>
+    <div id="marketplaceBar" class="marketplace-bar" aria-live="polite"></div>
     <main id="main">
       <section class="hero">
         <div>
@@ -95,6 +100,7 @@
         <div>
           <div class="eyebrow" data-t="selection"></div>
           <h2 id="resultTitle" aria-live="polite"></h2>
+          <a class="catalog-download" href="catalogue-traversees.csv" download data-t="downloadCatalog"></a>
         </div>
         <label
           ><span data-t="sort"></span
@@ -132,7 +138,7 @@
       </section>
     </main>
     <footer>
-      <strong>SEASCANNER V0.2</strong> · <span data-t="footer"></span>
+      <strong>SEASCANNER</strong> · <span data-t="footer"></span>
     </footer>
     <dialog id="modal">
       <div class="dialog-top">
